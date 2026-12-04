@@ -109,18 +109,22 @@ def vis_timeline():
 
 def vis_price_drop(P, D):
     H = 160; sc = H / P
-    hc, he, hd = P * sc, (P - D) * sc, D * sc
-    return f"""<svg viewBox='0 0 520 250' xmlns='http://www.w3.org/2000/svg' font-family='Arial'>
+    hc, he = P * sc, (P - D) * sc
+    hd = max(D * sc, 22)  # keep the dividend slice visible even when it is small
+    yd = 200 - he - hd
+    return f"""<svg viewBox='0 0 640 250' xmlns='http://www.w3.org/2000/svg' font-family='Arial'>
 <rect x='60' y='{200 - hc:.0f}' width='110' height='{hc:.0f}' fill='#213F9A' rx='6'/>
 <text x='115' y='{190 - hc:.0f}' text-anchor='middle' font-size='18' font-weight='bold' fill='#213F9A'>{rs(P)}</text>
 <text x='115' y='225' text-anchor='middle' font-size='15' fill='#33384D'>P(cum): day before</text>
 <rect x='300' y='{200 - he:.0f}' width='110' height='{he:.0f}' fill='#5B6075' rx='6'/>
-<rect x='300' y='{200 - he - hd:.0f}' width='110' height='{hd:.0f}' fill='#C8E6C9' stroke='#1E7A45' stroke-width='2' stroke-dasharray='6 4' rx='6'/>
-<text x='355' y='{200 - he - hd / 2 + 6:.0f}' text-anchor='middle' font-size='16' font-weight='bold' fill='#1E7A45'>{rs(D)} in your pocket</text>
-<text x='355' y='{200 - he + 24:.0f}' text-anchor='middle' font-size='18' font-weight='bold' fill='white'>{rs(P - D)}</text>
+<rect x='300' y='{yd:.0f}' width='110' height='{hd:.0f}' fill='#C8E6C9' stroke='#1E7A45' stroke-width='2' stroke-dasharray='6 4' rx='6'/>
+<line x1='412' y1='{yd + hd / 2:.0f}' x2='440' y2='{yd + hd / 2:.0f}' stroke='#1E7A45' stroke-width='2'/>
+<text x='446' y='{yd + hd / 2 - 3:.0f}' font-size='18' font-weight='bold' fill='#1E7A45'>{rs(D)} dividend</text>
+<text x='446' y='{yd + hd / 2 + 17:.0f}' font-size='15' fill='#1E7A45'>now in your pocket</text>
+<text x='355' y='{200 - he + 26:.0f}' text-anchor='middle' font-size='18' font-weight='bold' fill='white'>{rs(P - D)}</text>
 <text x='355' y='225' text-anchor='middle' font-size='15' fill='#33384D'>P(ex) + DPS</text>
 <text x='235' y='120' text-anchor='middle' font-size='30' fill='#B05C1A'>=</text>
-<text x='260' y='246' text-anchor='middle' font-size='14' fill='#5B6075'>Your wealth before = your wealth after (no tax)</text></svg>"""
+<text x='300' y='246' text-anchor='middle' font-size='14' fill='#5B6075'>Your wealth before = your wealth after (no tax)</text></svg>"""
 
 
 def vis_pockets():
@@ -405,7 +409,6 @@ def bridge_card():
 
 def concepts_tab():
     pin("Payout policy on one pin board")
-    st.markdown("A bridge from last class, then nine ideas. Each has a picture, the idea on a sticky note, and the formula. Then play the **Coin game** and try the **Practice problems**.")
     sticky("Payout policy decides <b>how</b> cash comes back to owners. Value comes from <b>what the firm invests in</b>. "
            "Taxes, signals and managers are why the 'how' still matters.", "org", big=True)
     sticky("🪙 Some notes borrow characters from the <b>coin game</b> (next tab): <b>Chill Chai</b> is the no-loan tea shop from the "
