@@ -407,6 +407,80 @@ def bridge_card():
         st.latex(r"\text{Both: } \text{Value} = \text{PV of the cash the assets produce}\;\;\text{(funding and payout only split it)}")
 
 
+TRY = [
+    dict(q="**Kaveri Textiles** has EPS of **₹32**, pays a DPS of **₹8**, and its share trades at **₹400**.\n\n"
+           "(a) Payout ratio? (b) Retention ratio b? (c) Dividend yield?",
+         chk=("(a) Payout ratio (%)", 25, 0.01),
+         steps=["Payout ratio = DPS ÷ EPS = 8 ÷ 32 = **25%**.",
+                "b = 1 − payout = 1 − 25% = **75%**: three-quarters of profit stays in the firm.",
+                "Dividend yield = DPS ÷ price = 8 ÷ 400 = **2%**. Yield uses the <b>price</b>; payout uses <b>EPS</b>."]),
+    dict(q="A share trades at **₹640** on the last cum-dividend day. The dividend is **₹12**. You own **50 shares**. No taxes.\n\n"
+           "(a) Expected ex-dividend price? (b) Your wealth before and after?",
+         chk=("(a) Ex-dividend price (₹)", 628, 0.01),
+         steps=["P(ex) = P(cum) − DPS = 640 − 12 = **₹628**.",
+                "Before: 50 × ₹640 = **₹32,000**.",
+                "After: 50 × ₹628 + 50 × ₹12 = ₹31,400 + ₹600 = **₹32,000**. The cake left the shop and landed in your hand."]),
+    dict(q="You own **300 shares** priced at **₹150**. The firm pays no dividend, but you need **₹4,500** this year.\n\n"
+           "(a) How many shares must you sell? (b) Show that your wealth doesn't change.",
+         chk=("(a) Shares to sell", 30, 0.01),
+         steps=["Shares to sell = cash wanted ÷ price = 4,500 ÷ 150 = **30 shares**.",
+                "Before: 300 × ₹150 = **₹45,000**.",
+                "After: 270 × ₹150 + ₹4,500 = ₹40,500 + ₹4,500 = **₹45,000**. You made your own dividend: that's why MM says payout can't change wealth."]),
+    dict(q="A firm is worth **₹8,000 crore**, including **₹1,600 crore** of idle cash. It has **80 crore shares** and earns **₹720 crore** a year. "
+           "It spends the ₹1,600 crore on a buyback at the market price.\n\n(a) Shares bought? (b) Price after? (c) EPS and P/E before and after?",
+         chk=("(c) EPS after the buyback (₹)", 11.25, 0.01),
+         steps=["Price = 8,000 ÷ 80 = **₹100**. Shares bought = 1,600 ÷ 100 = **16 crore**.",
+                "Price after = (8,000 − 1,600) ÷ (80 − 16) = 6,400 ÷ 64 = **₹100**: unchanged.",
+                "EPS before = 720 ÷ 80 = **₹9**. After = 720 ÷ 64 = **₹11.25** (+25%).",
+                "P/E before = 100 ÷ 9 = **11.11**. After = 100 ÷ 11.25 = **8.89**. EPS up, P/E down, price unchanged: no value created."]),
+    dict(q="You're in the **30% slab** and hold **500 shares** bought at **₹200** over a year ago. The price is **₹300**. "
+           "The firm returns ₹7,500 to you as either (a) a **₹15 dividend** or (b) a **buyback at ₹300** in which you tender **25 shares**. "
+           "Rules from 1 April 2026; ignore cess, surcharge and the LTCG exemption.",
+         chk=("(b) Tax on the buyback (₹)", 312.5, 0.5),
+         steps=["Cash either way: 500 × ₹15 = ₹7,500, or 25 × ₹300 = ₹7,500.",
+                "(a) Dividend tax = 7,500 × 30% = **₹2,250**: every rupee is taxed.",
+                "(b) Gain = 25 × (300 − 200) = ₹2,500. LTCG at 12.5% = **₹312.50**: only the gain is taxed.",
+                "The buyback saves **₹1,937.50**. High-slab owners are a buyback clientele."]),
+    dict(q="A firm targets a payout of **60%** with a speed of adjustment of **0.25**. Last year's DPS was **₹10**. This year's EPS is **₹30**.\n\n"
+           "What DPS does Lintner's model predict?",
+         chk=("DPS this year (₹)", 12, 0.01),
+         steps=["Target DPS = 60% × 30 = **₹18**.",
+                "Gap = 18 − 10 = ₹8. Step = 0.25 × 8 = **₹2**.",
+                "New DPS = 10 + 2 = **₹12**. The firm moves only a quarter of the way: it raises only what it can keep paying."]),
+    dict(q="A firm holds **₹1,000 crore** of spare cash. The CEO wants to spend it on a new venture that will earn **₹90 crore a year forever**. "
+           "Owners require **Ke = 12%**.\n\n(a) What is the venture worth? (b) Its NPV? (c) Keep the cash or pay it out?",
+         chk=("(b) NPV (₹ crore)", -250, 0.5),
+         steps=["Return on the venture = 90 ÷ 1,000 = **9%**, below Ke of 12%.",
+                "Value = 90 ÷ 0.12 = **₹750 crore** (a perpetuity).",
+                "NPV = 750 − 1,000 = **−₹250 crore**. The empire grows, the owners lose ₹250 crore.",
+                "Pay it out (dividend or buyback). This is Jensen's free cash flow problem: a regular payout keeps managers honest."]),
+    dict(q="Two firms have the same business, with **β = 1.1**. Firm A pays out **20%**, Firm B pays out **80%**. "
+           "Rf = **7%**, MRP = **6%**.\n\n(a) Ke for each? (b) Does B's higher dividend make it safer?",
+         chk=("(a) Ke for Firm B (%)", 13.6, 0.01),
+         steps=["Ke = Rf + β × MRP = 7% + 1.1 × 6% = **13.6%**.",
+                "Payout isn't in the formula: both firms have **Ke = 13.6%**.",
+                "B's owner who reinvests her dividend in B's shares holds exactly the same risk as A's owner. "
+                "The bird went back into the same bush: only the business sets the risk."]),
+    dict(q="E1 = **₹15**, Ke = **15%**, and the firm keeps **60%** of profit. Find P0 and PVGO if the ROE on retained profit is "
+           "(a) **20%** and (b) **10%**. Retain or pay?",
+         chk=("(a) P0 when ROE = 20% (₹)", 200, 0.05),
+         steps=["D1 = 15 × (1 − 0.6) = **₹6**. No-growth value = E1 ÷ Ke = 15 ÷ 0.15 = **₹100**.",
+                "(a) g = 0.6 × 20% = 12%. P0 = 6 ÷ (0.15 − 0.12) = **₹200**. PVGO = **+₹100**: retain.",
+                "(b) g = 0.6 × 10% = 6%. P0 = 6 ÷ (0.15 − 0.06) = **₹66.67**. PVGO = **−₹33.33**: pay out.",
+                "Same retention, opposite verdicts. What matters is ROE versus Ke, not growth itself."]),
+]
+
+
+def try_it(i):
+    t = TRY[i]
+    st.markdown("---")
+    st.markdown("#### ✏️ Try it")
+    sticky_md(t["q"], "org")
+    lab, ans, tol = t["chk"]
+    checker(f"ck{i}", lab, ans, tol)
+    stepper(f"cs{i}", t["steps"])
+
+
 def concepts_tab():
     pin("Payout policy on one pin board")
     sticky("Payout policy decides <b>how</b> cash comes back to owners. Value comes from <b>what the firm invests in</b>. "
@@ -440,6 +514,7 @@ def concepts_tab():
                 sticky("⚠️ " + c["trap"], "blue")
             for L in c["latex"]:
                 st.latex(L)
+            try_it(i)
     pin("Formula cheat sheet")
     st.markdown(CHEAT)
 
