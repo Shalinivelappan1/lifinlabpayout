@@ -1220,7 +1220,7 @@ def practice_tab():
     pin("Practice problems")
     sticky("✏️ Try each one first. Type your answer to check it, then reveal the solution <b>one step at a time</b>.", "org")
     probs = st.tabs(["1 · Ex-dividend price", "2 · Homemade dividend", "3 · Buyback", "4 · Payout and growth",
-                     "5 · Retain or pay", "6 · Tax: dividend vs buyback", "7 · Lintner", "🎲 New problem", "✅ Quick quiz"])
+                     "5 · Retain or pay", "6 · Tax: dividend vs buyback", "7 · Lintner", "8 · Mini case: Nilgiri Spices", "🎲 New problem", "✅ Quick quiz"])
     with probs[0]:
         sticky_md("A share trades at **₹250** the day before it goes ex-dividend. The dividend is **₹10**. No taxes.\n\n"
                   "(a) Expected price on the ex-date? (b) You own 200 shares. Your wealth before and after?")
@@ -1278,6 +1278,44 @@ def practice_tab():
                        "Gap = 6 − 4 = ₹2. Step = 0.4 × 2 = **₹0.80**.",
                        "New DPS = 4 + 0.80 = **₹4.80**. The firm moves only 40% of the way: smoothing."])
     with probs[7]:
+        sticky_md("**Mini case · Nilgiri Spices Ltd** (6 marks)\n\n"
+                  "Nilgiri Spices Ltd, a listed spice exporter, expects EPS of **₹40** next year. It pays out **50%** of earnings as dividends and reinvests the rest "
+                  "in new processing units, which earn an ROE of **18%**. Shareholders require **14%**.\n\n"
+                  "At the AGM, a group of shareholders demands that the board pay out **all** of its earnings: \"The company is sitting on our money.\" "
+                  "One of them, in the **30% tax slab**, holds **1,000 shares** bought at **₹150** more than a year ago. She'd rather any cash came back through a **buyback**.", "org")
+        st.markdown("#### (a) Retain or pay? (2 marks)")
+        sticky_md("Value Nilgiri's share under its current policy and under a 100% payout. Should the board agree to pay out all its earnings? Justify using PVGO.", "yel")
+        c1, c2, c3 = st.columns(3)
+        with c1: checker("n1", "P0, current policy (₹)", 400, 0.5)
+        with c2: checker("n2", "P0, 100% payout (₹)", 285.71, 0.1)
+        with c3: checker("n3", "PVGO (₹)", 114.29, 0.1)
+        stepper("ns1", ["Current policy: b = 50%; g = b × ROE = 0.5 × 18% = **9%**. D1 = 50% × ₹40 = ₹20.",
+                        "P0 = D1 ÷ (Ke − g) = 20 ÷ (0.14 − 0.09) = **₹400**.",
+                        "100% payout (no growth): P0 = E1 ÷ Ke = 40 ÷ 0.14 = **₹285.71**. PVGO = 400 − 285.71 = **+₹114.29**.",
+                        "**Reject the demand; keep retaining.** ROE (18%) > Ke (14%), so reinvested profit earns more than shareholders could earn elsewhere. "
+                        "Paying out everything would cut the value by ₹114.29 a share.",
+                        "⚠️ Trap: 'pay out because shareholders want cash' or 'pay out, as in the Reliance case'. The rule is ROE vs Ke: Reliance's returns were below Ke; Nilgiri's are above."])
+        st.markdown("#### (b) Dividend or buyback? (2 marks)")
+        sticky_md("The board returns an extra **₹20 a share** anyway, as a special dividend or through a buyback at the market price of **₹400**. "
+                  "Find her tax each way (dividend at 30%; buyback gain at 12.5% LTCG, rules from 1 April 2026; ignore cess, surcharge, exemptions). Which should she prefer?", "yel")
+        c1, c2 = st.columns(2)
+        with c1: checker("n4", "Tax on the dividend (₹)", 6000, 0.5)
+        with c2: checker("n5", "Tax on the buyback (₹)", 1562.5, 0.5)
+        stepper("ns2", ["Dividend: 1,000 × ₹20 = ₹20,000, all taxed at 30% = **₹6,000**.",
+                        "Buyback: she tenders 20,000 ÷ 400 = **50 shares**. Gain = 50 × (400 − 150) = ₹12,500.",
+                        "Tax = 12.5% × 12,500 = **₹1,562.50**: only the gain is taxed, at a lower rate.",
+                        "She prefers the **buyback**, saving ₹4,437.50: high-slab investors form a buyback clientele."])
+        st.markdown("#### (c) Smoothing after a bad year (2 marks)")
+        sticky_md("A year later, a poor monsoon hits the pepper crop and EPS is expected to fall to **₹30**. Last year's regular dividend was **₹20**. "
+                  "The board follows Lintner's model: **target payout 50%**, **speed of adjustment 0.4**. (i) What dividend should it declare? "
+                  "(ii) Why not cut straight to the target?", "yel")
+        checker("n6", "(i) Dividend this year (₹)", 18, 0.01)
+        stepper("ns3", ["Target DPS = 50% × ₹30 = **₹15**.",
+                        "Change = 0.4 × (15 − 20) = **−₹2**. New DPS = 20 − 2 = **₹18**.",
+                        "(ii) The market reads a dividend cut as a **signal** of lasting trouble. A poor monsoon is likely temporary, so cutting straight to ₹15 "
+                        "would send a worse message than the facts justify. Moving gradually recognises the lower profit without alarming investors; "
+                        "if earnings recover, the dividend never has to fall that far."])
+    with probs[8]:
         if "rnd_q" not in st.session_state or st.button("🎲 Give me a new problem", key="rnd_new"):
             r = np.random.default_rng()
             st.session_state["rnd_q"] = dict(V=float(r.integers(20, 80) * 100), C=float(r.integers(2, 9) * 100),
@@ -1294,7 +1332,7 @@ def practice_tab():
                          f"(a) P(ex) = {rs(P)} − {rs(q['C'] / q['N'])} = **{rs(P - q['C'] / q['N'])}**.",
                          f"(b) Shares bought = {q['C']:,.0f} ÷ {P:,.2f} = {nb:,.2f} crore. Left: {q['N'] - nb:,.2f} crore.",
                          f"EPS after = {q['E']:,.0f} ÷ {q['N'] - nb:,.2f} = **{rs(eps1)}** (was {rs(eps0)}). Price after the buyback: still {rs(P)}."])
-    with probs[8]:
+    with probs[9]:
         quiz = [
             ("In a perfect market, a firm swaps a planned dividend for a buyback of the same size. Shareholders' total wealth…",
              ["Rises", "Stays the same", "Falls"], 1, "Same cash leaves the firm; only who receives it changes."),
